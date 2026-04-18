@@ -7,38 +7,38 @@
 
 using namespace std;
 
-// Цвета текста
+// Р¦РІРµС‚Р° С‚РµРєСЃС‚Р°
 #define RESET   "\033[0m"
 #define RED     "\033[31m"
 #define GREEN   "\033[32m"
 #define BLUE    "\033[34m"
 
-// Флаги
+// Р¤Р»Р°РіРё
 bool output_simple = false;
 bool output_pnp = false;
 bool output_rpn = false;
 
-// Структуры
+// РЎС‚СЂСѓРєС‚СѓСЂС‹
 struct Node {
     string value;
     Node* next;
 };
 
-// Объявление переменных
-string input_str;            // изначальное выражение
-string polish_str;           // выражение в польской нотации
-double final_result;         // результат выражения
-map <string, int> variables; // переменные в выражении
+// РћР±СЉСЏРІР»РµРЅРёРµ РїРµСЂРµРјРµРЅРЅС‹С…
+string input_str;            // РёР·РЅР°С‡Р°Р»СЊРЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ
+string polish_str;           // РІС‹СЂР°Р¶РµРЅРёРµ РІ РїРѕР»СЊСЃРєРѕР№ РЅРѕС‚Р°С†РёРё
+double final_result;         // СЂРµР·СѓР»СЊС‚Р°С‚ РІС‹СЂР°Р¶РµРЅРёСЏ
+map <string, int> variables; // РїРµСЂРµРјРµРЅРЅС‹Рµ РІ РІС‹СЂР°Р¶РµРЅРёРё
 
-// объявление стеков
-Node* stack_op = nullptr;   // стек для операторов
-Node* stack_calc = nullptr; // стек для вычисления
+// РѕР±СЉСЏРІР»РµРЅРёРµ СЃС‚РµРєРѕРІ
+Node* stack_op = nullptr;   // СЃС‚РµРє РґР»СЏ РѕРїРµСЂР°С‚РѕСЂРѕРІ
+Node* stack_calc = nullptr; // СЃС‚РµРє РґР»СЏ РІС‹С‡РёСЃР»РµРЅРёСЏ
 
-//Прототипы функций.
+//РџСЂРѕС‚РѕС‚РёРїС‹ С„СѓРЅРєС†РёР№.
 void menu_commands(int choice);
 void delete_list(Node*&);
 
-// Служебные функции
+// РЎР»СѓР¶РµР±РЅС‹Рµ С„СѓРЅРєС†РёРё
 void separation() {
     cout << "\n";
 }
@@ -51,7 +51,7 @@ void stream_clear() {
 void waiting() {
     separation();
     separation();
-    cout << RED << "Нажмите Enter для продолжения..." << RESET << endl;
+    cout << RED << "РќР°Р¶РјРёС‚Рµ Enter РґР»СЏ РїСЂРѕРґРѕР»Р¶РµРЅРёСЏ..." << RESET << endl;
     cin.get();
 }
 
@@ -64,7 +64,7 @@ void error_detention() {
     stream_clear();
     separation();
     separation();
-    cout << RED << "Нажмите Enter для продолжения..." << RESET << endl;
+    cout << RED << "РќР°Р¶РјРёС‚Рµ Enter РґР»СЏ РїСЂРѕРґРѕР»Р¶РµРЅРёСЏ..." << RESET << endl;
     cin.get();
 }
 
@@ -81,8 +81,8 @@ void delete_all_data() {
     variables.clear();
 }
 
-// Функции стека
-void push_begin(Node*& head, string data) { // добавление в начало
+// Р¤СѓРЅРєС†РёРё СЃС‚РµРєР°
+void push_begin(Node*& head, string data) { // РґРѕР±Р°РІР»РµРЅРёРµ РІ РЅР°С‡Р°Р»Рѕ
     Node* new_node = new Node;
     new_node->value = data;
     new_node->next = head;
@@ -99,7 +99,7 @@ Node* get_last_node(Node* head) {
     return head;
 }
 
-void push_end(Node*& head, string data) { // добавление в конец
+void push_end(Node*& head, string data) { // РґРѕР±Р°РІР»РµРЅРёРµ РІ РєРѕРЅРµС†
     if (head == nullptr) {
         push_begin(head, data);
         return;
@@ -124,7 +124,7 @@ string pop(Node*& head) {
     Node* temp = nullptr;
     string val;
     if (head == nullptr) {
-        cout << RED << "Ошибка: стек пуст!" << RESET << endl;
+        cout << RED << "РћС€РёР±РєР°: СЃС‚РµРє РїСѓСЃС‚!" << RESET << endl;
         return "";
     }
     val = head->value;
@@ -163,7 +163,7 @@ void print_pnp_stack(const Node* head) {
     }
 }
 
-// Другие функции
+// Р”СЂСѓРіРёРµ С„СѓРЅРєС†РёРё
 
 bool is_operand(string token) {
     if (token.empty()) return false;
@@ -287,8 +287,8 @@ bool is_valid_rpn(string str) {
 }
 
 void convert_to_pnp() {
-    cout << RED << "Шаги преобразования в ППН:\n" << RESET << endl;
-    cout << BLUE << "Изначальное выражение:" << RESET << endl;
+    cout << RED << "РЁР°РіРё РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏ РІ РџРџРќ:\n" << RESET << endl;
+    cout << BLUE << "РР·РЅР°С‡Р°Р»СЊРЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ:" << RESET << endl;
     cout << input_str << "\n" << endl;
 
 
@@ -300,12 +300,12 @@ void convert_to_pnp() {
     }
     int pointer_step = 16;
 
-    cout << BLUE << "Создаём временный стек и добавляем все токены в обратном порядке." << RESET << endl;
-    cout << GREEN << "Временный стек: " << RED;
+    cout << BLUE << "РЎРѕР·РґР°С‘Рј РІСЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє Рё РґРѕР±Р°РІР»СЏРµРј РІСЃРµ С‚РѕРєРµРЅС‹ РІ РѕР±СЂР°С‚РЅРѕРј РїРѕСЂСЏРґРєРµ." << RESET << endl;
+    cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
     print_pnp_stack(temp_tokens);
     stack_steps_waiting();
 
-    cout << BLUE << "Берём по одному токену из стека.\n" << RESET << endl;
+    cout << BLUE << "Р‘РµСЂС‘Рј РїРѕ РѕРґРЅРѕРјСѓ С‚РѕРєРµРЅСѓ РёР· СЃС‚РµРєР°.\n" << RESET << endl;
 
     while (temp_tokens != nullptr) {
         string token = temp_tokens->value;
@@ -313,43 +313,43 @@ void convert_to_pnp() {
         if (is_operand(token)) {
             polish_str = token + " " + polish_str;
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
-            cout << GREEN << "Временный стек: " << RED;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+            cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
             print_pnp_stack(temp_tokens);
             cout << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является числом. Добавляем в начало финальной строки." << RESET << endl;
-            cout << GREEN << "Текущая строка ППН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ С‡РёСЃР»РѕРј. Р”РѕР±Р°РІР»СЏРµРј РІ РЅР°С‡Р°Р»Рѕ С„РёРЅР°Р»СЊРЅРѕР№ СЃС‚СЂРѕРєРё." << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РџРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
         }
         else if (token == ")") {
             push_begin(stack_op, token);
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
-            cout << GREEN << "Временный стек: " << RED;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+            cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
             print_pnp_stack(temp_tokens);
             cout << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является открывающей скобкой. Добавляем в стек операций." << RESET << endl;
-            cout << GREEN << "Текущая строка ППН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ РѕС‚РєСЂС‹РІР°СЋС‰РµР№ СЃРєРѕР±РєРѕР№. Р”РѕР±Р°РІР»СЏРµРј РІ СЃС‚РµРє РѕРїРµСЂР°С†РёР№." << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РџРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
         }
         else if (token == "(") {
-            cout << BLUE << "Ход действий:" << RESET << endl;
-            cout << GREEN << "Временный стек: " << RED;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+            cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
             print_pnp_stack(temp_tokens);
             cout << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является закрывающей скобкой. Выводим из стека все операции до первой открывющей скобки. Удаляем обе скобки." << RESET << endl;
-            cout << GREEN << "Текущая строка ППН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ Р·Р°РєСЂС‹РІР°СЋС‰РµР№ СЃРєРѕР±РєРѕР№. Р’С‹РІРѕРґРёРј РёР· СЃС‚РµРєР° РІСЃРµ РѕРїРµСЂР°С†РёРё РґРѕ РїРµСЂРІРѕР№ РѕС‚РєСЂС‹РІСЋС‰РµР№ СЃРєРѕР±РєРё. РЈРґР°Р»СЏРµРј РѕР±Рµ СЃРєРѕР±РєРё." << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РџРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
 
@@ -363,15 +363,15 @@ void convert_to_pnp() {
         else if (is_operation(token)) {
             while (stack_op != nullptr && get_priority(stack_op->value) > get_priority(token)) {
 
-                cout << BLUE << "Ход действий:" << RESET << endl;
-                cout << GREEN << "Временный стек: " << RED;
+                cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+                cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
                 print_pnp_stack(temp_tokens);
                 cout << endl;
                 string spaces(pointer_step, ' ');
                 cout << spaces << GREEN << "|" << RESET << endl;
-                cout << BLUE << "Текущая операция " << RED << token << BLUE << " ниже по приоритету последней операции в стеке. Выводим операции из стека пока приоритет не станет выше или равен." << RESET << endl;
-                cout << GREEN << "Текущая строка ППН: " << RED << polish_str << RESET << endl;
-                cout << GREEN << "Стек операций: " << RED;
+                cout << BLUE << "РўРµРєСѓС‰Р°СЏ РѕРїРµСЂР°С†РёСЏ " << RED << token << BLUE << " РЅРёР¶Рµ РїРѕ РїСЂРёРѕСЂРёС‚РµС‚Сѓ РїРѕСЃР»РµРґРЅРµР№ РѕРїРµСЂР°С†РёРё РІ СЃС‚РµРєРµ. Р’С‹РІРѕРґРёРј РѕРїРµСЂР°С†РёРё РёР· СЃС‚РµРєР° РїРѕРєР° РїСЂРёРѕСЂРёС‚РµС‚ РЅРµ СЃС‚Р°РЅРµС‚ РІС‹С€Рµ РёР»Рё СЂР°РІРµРЅ." << RESET << endl;
+                cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РџРџРќ: " << RED << polish_str << RESET << endl;
+                cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
                 print_stack(stack_op);
 
                 polish_str = pop(stack_op) + " " + polish_str;
@@ -380,27 +380,27 @@ void convert_to_pnp() {
 
             push_begin(stack_op, token);
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
-            cout << GREEN << "Временный стек: " << RED;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+            cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
             print_pnp_stack(temp_tokens);
             cout << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущую операцию " << RED << token << BLUE << " добавляем в стек" << RESET << endl;
-            cout << GREEN << "Текущая строка ППН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰СѓСЋ РѕРїРµСЂР°С†РёСЋ " << RED << token << BLUE << " РґРѕР±Р°РІР»СЏРµРј РІ СЃС‚РµРє" << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РџРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
         }
         pop(temp_tokens);
     }
 
-    cout << BLUE << "Выводим все оставшиеся операции из стека в начало финальной строки." << RESET << endl;
-    cout << GREEN << "Временный стек: " << RED;
+    cout << BLUE << "Р’С‹РІРѕРґРёРј РІСЃРµ РѕСЃС‚Р°РІС€РёРµСЃСЏ РѕРїРµСЂР°С†РёРё РёР· СЃС‚РµРєР° РІ РЅР°С‡Р°Р»Рѕ С„РёРЅР°Р»СЊРЅРѕР№ СЃС‚СЂРѕРєРё." << RESET << endl;
+    cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
     print_pnp_stack(temp_tokens);
     cout << endl;
-    cout << GREEN << "Текущая строка ППН: " << RED << polish_str << RESET << endl;
-    cout << GREEN << "Стек операций: " << RED;
+    cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РџРџРќ: " << RED << polish_str << RESET << endl;
+    cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
     print_stack(stack_op);
     while (stack_op != nullptr) {
         polish_str = pop(stack_op) + " " + polish_str;
@@ -409,7 +409,7 @@ void convert_to_pnp() {
 }
 
 void convert_to_rpn() {
-    cout << RED << "Шаги преобразования в ОПН:\n" << RESET << endl;
+    cout << RED << "РЁР°РіРё РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏ РІ РћРџРќ:\n" << RESET << endl;
     stringstream stream(input_str);
     string token;
     int pointer_step = 0;
@@ -417,40 +417,40 @@ void convert_to_rpn() {
         if (is_operand(token)) {
             polish_str += token + " ";
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
             cout << input_str << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
             pointer_step += token.length() + 1;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является числом. Добавляем в финальную строку." << RESET << endl;
-            cout << GREEN << "Текущая строка ОПН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ С‡РёСЃР»РѕРј. Р”РѕР±Р°РІР»СЏРµРј РІ С„РёРЅР°Р»СЊРЅСѓСЋ СЃС‚СЂРѕРєСѓ." << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РћРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
         }
         else if (token == "(") {
             push_begin(stack_op, token);
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
             cout << input_str << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
             pointer_step += token.length() + 1;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является открывающей скобкой. Добавляем в стек операций." << RESET << endl;
-            cout << GREEN << "Текущая строка ОПН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ РѕС‚РєСЂС‹РІР°СЋС‰РµР№ СЃРєРѕР±РєРѕР№. Р”РѕР±Р°РІР»СЏРµРј РІ СЃС‚РµРє РѕРїРµСЂР°С†РёР№." << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РћРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
         }
         else if (token == ")") {
-            cout << BLUE << "Ход действий:" << RESET << endl;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
             cout << input_str << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
             pointer_step += token.length() + 1;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является закрывающей скобкой. Выводим из стека все операции до первой открывющей скобки. Удаляем обе скобки." << RESET << endl;
-            cout << GREEN << "Текущая строка ОПН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ Р·Р°РєСЂС‹РІР°СЋС‰РµР№ СЃРєРѕР±РєРѕР№. Р’С‹РІРѕРґРёРј РёР· СЃС‚РµРєР° РІСЃРµ РѕРїРµСЂР°С†РёРё РґРѕ РїРµСЂРІРѕР№ РѕС‚РєСЂС‹РІСЋС‰РµР№ СЃРєРѕР±РєРё. РЈРґР°Р»СЏРµРј РѕР±Рµ СЃРєРѕР±РєРё." << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РћРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
 
@@ -464,13 +464,13 @@ void convert_to_rpn() {
         else if (is_operation(token)) {
             while (stack_op != nullptr && get_priority(token) <= get_priority(stack_op->value)) {
 
-                cout << BLUE << "Ход действий:" << RESET << endl;
+                cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
                 cout << input_str << endl;
                 string spaces(pointer_step, ' ');
                 cout << spaces << GREEN << "|" << RESET << endl;
-                cout << BLUE << "Текущая операция " << RED << token << BLUE << " ниже или равна по приоритету последней операции в стеке. Выводим операции из стека пока приоритет не станет выше." << RESET << endl;
-                cout << GREEN << "Текущая строка ОПН: " << RED << polish_str << RESET << endl;
-                cout << GREEN << "Стек операций: " << RED;
+                cout << BLUE << "РўРµРєСѓС‰Р°СЏ РѕРїРµСЂР°С†РёСЏ " << RED << token << BLUE << " РЅРёР¶Рµ РёР»Рё СЂР°РІРЅР° РїРѕ РїСЂРёРѕСЂРёС‚РµС‚Сѓ РїРѕСЃР»РµРґРЅРµР№ РѕРїРµСЂР°С†РёРё РІ СЃС‚РµРєРµ. Р’С‹РІРѕРґРёРј РѕРїРµСЂР°С†РёРё РёР· СЃС‚РµРєР° РїРѕРєР° РїСЂРёРѕСЂРёС‚РµС‚ РЅРµ СЃС‚Р°РЅРµС‚ РІС‹С€Рµ." << RESET << endl;
+                cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РћРџРќ: " << RED << polish_str << RESET << endl;
+                cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
                 print_stack(stack_op);
 
                 polish_str += pop(stack_op) + " ";
@@ -478,13 +478,13 @@ void convert_to_rpn() {
             }
             push_begin(stack_op, token);
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
             cout << input_str << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущую операцию " << RED << token << BLUE << " добавляем в стек" << RESET << endl;
-            cout << GREEN << "Текущая строка ОПН: " << RED << polish_str << RESET << endl;
-            cout << GREEN << "Стек операций: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰СѓСЋ РѕРїРµСЂР°С†РёСЋ " << RED << token << BLUE << " РґРѕР±Р°РІР»СЏРµРј РІ СЃС‚РµРє" << RESET << endl;
+            cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР° РћРџРќ: " << RED << polish_str << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
             print_stack(stack_op);
             stack_steps_waiting();
 
@@ -492,9 +492,9 @@ void convert_to_rpn() {
         }
     }
 
-    cout << BLUE << "Выводим все оставшиеся операции из стека в финальную строку." << RESET << endl;
-    cout << GREEN << "Текущая строка: " << RED << polish_str << RESET << endl;
-    cout << GREEN << "Стек операций: " << RED;
+    cout << BLUE << "Р’С‹РІРѕРґРёРј РІСЃРµ РѕСЃС‚Р°РІС€РёРµСЃСЏ РѕРїРµСЂР°С†РёРё РёР· СЃС‚РµРєР° РІ С„РёРЅР°Р»СЊРЅСѓСЋ СЃС‚СЂРѕРєСѓ." << RESET << endl;
+    cout << GREEN << "РўРµРєСѓС‰Р°СЏ СЃС‚СЂРѕРєР°: " << RED << polish_str << RESET << endl;
+    cout << GREEN << "РЎС‚РµРє РѕРїРµСЂР°С†РёР№: " << RED;
     print_stack(stack_op);
 
     while (stack_op != nullptr) {
@@ -503,7 +503,7 @@ void convert_to_rpn() {
     stack_steps_waiting();
 }
 
-string format_double(double n) { // удаляет лишние нули
+string format_double(double n) { // СѓРґР°Р»СЏРµС‚ Р»РёС€РЅРёРµ РЅСѓР»Рё
     stringstream ss;
     ss << n;
     return ss.str();
@@ -534,7 +534,7 @@ double action(string n1, string n2, string op) {
         break;
     case '/':
         if (b == 0) {
-            cout << RED << "Ошибка: деление на ноль!" << RESET << endl;
+            cout << RED << "РћС€РёР±РєР°: РґРµР»РµРЅРёРµ РЅР° РЅРѕР»СЊ!" << RESET << endl;
             return 0;
         }
         return a / b;
@@ -547,7 +547,7 @@ double action(string n1, string n2, string op) {
 
 void calculate_pnp() {
     clear_screen();
-    cout << RED << "Процесс вычисления Прямой Польской Нотации:\n" << RESET << endl;
+    cout << RED << "РџСЂРѕС†РµСЃСЃ РІС‹С‡РёСЃР»РµРЅРёСЏ РџСЂСЏРјРѕР№ РџРѕР»СЊСЃРєРѕР№ РќРѕС‚Р°С†РёРё:\n" << RESET << endl;
 
     Node* temp_tokens = nullptr;
     stringstream stream(polish_str);
@@ -556,10 +556,10 @@ void calculate_pnp() {
         push_begin(temp_tokens, token);
     }
 
-    cout << BLUE << "Выражение:" << RESET << endl;
+    cout << BLUE << "Р’С‹СЂР°Р¶РµРЅРёРµ:" << RESET << endl;
     cout << polish_str << "\n" << endl;
-    cout << BLUE << "Создадим временный стек с токенами в обратном порядке" << RESET << endl;
-    cout << GREEN << "Временный стек: " << RED;
+    cout << BLUE << "РЎРѕР·РґР°РґРёРј РІСЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє СЃ С‚РѕРєРµРЅР°РјРё РІ РѕР±СЂР°С‚РЅРѕРј РїРѕСЂСЏРґРєРµ" << RESET << endl;
+    cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
     print_pnp_stack(temp_tokens);
     stack_steps_waiting();
 
@@ -571,31 +571,31 @@ void calculate_pnp() {
         if (is_operand(token)) {
             push_begin(stack_calc, token);
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
-            cout << GREEN << "Временный стек: " << RED;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+            cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
             print_pnp_stack(temp_tokens);
             cout << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является числом. Добавляем в стек вычислений." << RESET << endl;
-            cout << GREEN << "Стек вычислений: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ С‡РёСЃР»РѕРј. Р”РѕР±Р°РІР»СЏРµРј РІ СЃС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№." << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
             print_stack(stack_calc);
             stack_steps_waiting();
         }
         else if (is_operation(token)) {
             if (size_stack(stack_calc) < 2) {
-                cout << RED << "Ошибка: нехватка операндов!" << RESET << endl;
+                cout << RED << "РћС€РёР±РєР°: РЅРµС…РІР°С‚РєР° РѕРїРµСЂР°РЅРґРѕРІ!" << RESET << endl;
                 return;
             }
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
-            cout << GREEN << "Временный стек: " << RED;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
+            cout << GREEN << "Р’СЂРµРјРµРЅРЅС‹Р№ СЃС‚РµРє: " << RED;
             print_pnp_stack(temp_tokens);
             cout << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является операцией. Берём два числа из стека и выполняем операцию." << RESET << endl;
-            cout << GREEN << "Стек вычислений: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ РѕРїРµСЂР°С†РёРµР№. Р‘РµСЂС‘Рј РґРІР° С‡РёСЃР»Р° РёР· СЃС‚РµРєР° Рё РІС‹РїРѕР»РЅСЏРµРј РѕРїРµСЂР°С†РёСЋ." << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
             print_stack(stack_calc);
             stack_steps_waiting();
 
@@ -605,30 +605,30 @@ void calculate_pnp() {
             double temp_res = action(op1, op2, token);
             push_begin(stack_calc, format_double(temp_res));
 
-            cout << BLUE << "Выполнили " << RED << op1 << " " << token << " " << op2 << BLUE " и добавили в стек вычислений." << endl;
-            cout << GREEN << "Стек вычислений: " << RED;
+            cout << BLUE << "Р’С‹РїРѕР»РЅРёР»Рё " << RED << op1 << " " << token << " " << op2 << BLUE " Рё РґРѕР±Р°РІРёР»Рё РІ СЃС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№." << endl;
+            cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
             print_stack(stack_calc);
             stack_steps_waiting();
         }
         pop(temp_tokens);
     }
 
-    cout << RED << "В стеке осталось одно число. Это и есть результат." << RESET << endl;
-    cout << GREEN << "Стек вычислений: " << RED;
+    cout << RED << "Р’ СЃС‚РµРєРµ РѕСЃС‚Р°Р»РѕСЃСЊ РѕРґРЅРѕ С‡РёСЃР»Рѕ. Р­С‚Рѕ Рё РµСЃС‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚." << RESET << endl;
+    cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
     print_stack(stack_calc);
     stack_steps_waiting();
 
     if (stack_calc != nullptr) {
         final_result = stod(fix_num_dot(pop(stack_calc)));
         clear_screen();
-        cout << GREEN << "Результат вычисления ППН: " << RESET << final_result << endl;
+        cout << GREEN << "Р РµР·СѓР»СЊС‚Р°С‚ РІС‹С‡РёСЃР»РµРЅРёСЏ РџРџРќ: " << RESET << final_result << endl;
     }
     waiting();
 }
 
 void calculate_rpn() {
     clear_screen();
-    cout << RED << "Процесс вычисления Обратной Польской Нотации:\n" << RESET << endl;
+    cout << RED << "РџСЂРѕС†РµСЃСЃ РІС‹С‡РёСЃР»РµРЅРёСЏ РћР±СЂР°С‚РЅРѕР№ РџРѕР»СЊСЃРєРѕР№ РќРѕС‚Р°С†РёРё:\n" << RESET << endl;
 
     stringstream stream(polish_str);
     string token;
@@ -638,28 +638,28 @@ void calculate_rpn() {
         if (is_operand(token)) {
             push_begin(stack_calc, token);
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
             cout << polish_str << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
             pointer_step += token.length() + 1;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является числом. Добавляем в стек вычислений." << RESET << endl;
-            cout << GREEN << "Стек вычислений: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ С‡РёСЃР»РѕРј. Р”РѕР±Р°РІР»СЏРµРј РІ СЃС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№." << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
             print_stack(stack_calc);
             stack_steps_waiting();
         }
         else if (is_operation(token)) {
             if (size_stack(stack_calc) < 2) {
-                cout << RED << "Ошибка: нехватка операндов!" << RESET << endl;
+                cout << RED << "РћС€РёР±РєР°: РЅРµС…РІР°С‚РєР° РѕРїРµСЂР°РЅРґРѕРІ!" << RESET << endl;
                 return;
             }
 
-            cout << BLUE << "Ход действий:" << RESET << endl;
+            cout << BLUE << "РҐРѕРґ РґРµР№СЃС‚РІРёР№:" << RESET << endl;
             cout << polish_str << endl;
             string spaces(pointer_step, ' ');
             cout << spaces << GREEN << "|" << RESET << endl;
-            cout << BLUE << "Текущий символ " << RED << token << BLUE << " является операцией. Берём два числа из стека и выполняем операцию." << RESET << endl;
-            cout << GREEN << "Стек вычислений: " << RED;
+            cout << BLUE << "РўРµРєСѓС‰РёР№ СЃРёРјРІРѕР» " << RED << token << BLUE << " СЏРІР»СЏРµС‚СЃСЏ РѕРїРµСЂР°С†РёРµР№. Р‘РµСЂС‘Рј РґРІР° С‡РёСЃР»Р° РёР· СЃС‚РµРєР° Рё РІС‹РїРѕР»РЅСЏРµРј РѕРїРµСЂР°С†РёСЋ." << RESET << endl;
+            cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
             print_stack(stack_calc);
             stack_steps_waiting();
 
@@ -669,23 +669,23 @@ void calculate_rpn() {
             double temp_res = action(op1, op2, token);
             push_begin(stack_calc, format_double(temp_res));
 
-            cout << BLUE << "Выполнили " << RED << op1 << " " << token << " " << op2 << BLUE " и добавили в стек вычислений." << endl;
-            cout << GREEN << "Стек вычислений: " << RED;
+            cout << BLUE << "Р’С‹РїРѕР»РЅРёР»Рё " << RED << op1 << " " << token << " " << op2 << BLUE " Рё РґРѕР±Р°РІРёР»Рё РІ СЃС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№." << endl;
+            cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
             print_stack(stack_calc);
             stack_steps_waiting();
             pointer_step += token.length() + 1;
         }
     }
 
-    cout << RED << "В стеке осталось одно число. Это и есть результат." << RESET << endl;
-    cout << GREEN << "Стек вычислений: " << RED;
+    cout << RED << "Р’ СЃС‚РµРєРµ РѕСЃС‚Р°Р»РѕСЃСЊ РѕРґРЅРѕ С‡РёСЃР»Рѕ. Р­С‚Рѕ Рё РµСЃС‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚." << RESET << endl;
+    cout << GREEN << "РЎС‚РµРє РІС‹С‡РёСЃР»РµРЅРёР№: " << RED;
     print_stack(stack_calc);
     stack_steps_waiting();
 
     if (stack_calc != nullptr) {
         final_result = stod(fix_num_dot(pop(stack_calc)));
         clear_screen();
-        cout << GREEN << "Результат вычисления ОПН: " << RESET << final_result << endl;
+        cout << GREEN << "Р РµР·СѓР»СЊС‚Р°С‚ РІС‹С‡РёСЃР»РµРЅРёСЏ РћРџРќ: " << RESET << final_result << endl;
     }
     waiting();
 }
@@ -693,10 +693,10 @@ void calculate_rpn() {
 void convert_polish_menu() {
     while (true) {
         clear_screen();
-        cout << BLUE << "Выберите вид польской нотации для преобразования:" << RESET << endl;
-        cout << "1) Прямая польская нотация" << endl;
-        cout << "2) Обратная польская нотация" << endl;
-        cout << GREEN << "Выбор: " << RESET;
+        cout << BLUE << "Р’С‹Р±РµСЂРёС‚Рµ РІРёРґ РїРѕР»СЊСЃРєРѕР№ РЅРѕС‚Р°С†РёРё РґР»СЏ РїСЂРµРѕР±СЂР°Р·РѕРІР°РЅРёСЏ:" << RESET << endl;
+        cout << "1) РџСЂСЏРјР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ" << endl;
+        cout << "2) РћР±СЂР°С‚РЅР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ" << endl;
+        cout << GREEN << "Р’С‹Р±РѕСЂ: " << RESET;
         int user_choice;
         if (cin >> user_choice) {
             stream_clear();
@@ -705,7 +705,7 @@ void convert_polish_menu() {
             case 1:
                 convert_to_pnp();
                 clear_screen();
-                cout << GREEN << "Прямая польская нотация готова:\n" << RESET << polish_str << endl;
+                cout << GREEN << "РџСЂСЏРјР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ РіРѕС‚РѕРІР°:\n" << RESET << polish_str << endl;
                 waiting();
                 calculate_pnp();
                 output_simple = true;
@@ -715,7 +715,7 @@ void convert_polish_menu() {
             case 2:
                 convert_to_rpn();
                 clear_screen();
-                cout << GREEN << "Обратная польская нотация готова:\n" << RESET << polish_str << endl;
+                cout << GREEN << "РћР±СЂР°С‚РЅР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ РіРѕС‚РѕРІР°:\n" << RESET << polish_str << endl;
                 waiting();
                 calculate_rpn();
                 output_simple = true;
@@ -724,13 +724,13 @@ void convert_polish_menu() {
                 break;
             default:
                 clear_screen();
-                cout << RED << "Ошибка! Введите номер команды от 1 до 2!\n" << RESET << endl;
+                cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹ РѕС‚ 1 РґРѕ 2!\n" << RESET << endl;
                 waiting();
                 break;
             }
         }
         else {
-            cout << RED << "Ошибка! Введите номер команды от 1 до 2!\n" << RESET << endl;
+            cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹ РѕС‚ 1 РґРѕ 2!\n" << RESET << endl;
             error_detention();
         }
     }
@@ -739,11 +739,11 @@ void convert_polish_menu() {
 void exp_input_menu() {
     while (true) {
         clear_screen();
-        cout << BLUE << "Выберите вид вводимого выражения:" << RESET << endl;
-        cout << "1) Простое выражение" << endl;
-        cout << "2) Прямая польская нотация" << endl;
-        cout << "3) Обратная польская нотация" << endl;
-        cout << GREEN << "Выбор: " << RESET;
+        cout << BLUE << "Р’С‹Р±РµСЂРёС‚Рµ РІРёРґ РІРІРѕРґРёРјРѕРіРѕ РІС‹СЂР°Р¶РµРЅРёСЏ:" << RESET << endl;
+        cout << "1) РџСЂРѕСЃС‚РѕРµ РІС‹СЂР°Р¶РµРЅРёРµ" << endl;
+        cout << "2) РџСЂСЏРјР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ" << endl;
+        cout << "3) РћР±СЂР°С‚РЅР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ" << endl;
+        cout << GREEN << "Р’С‹Р±РѕСЂ: " << RESET;
         int user_choice;
         if (cin >> user_choice) {
             stream_clear();
@@ -751,7 +751,7 @@ void exp_input_menu() {
             case 1:
                 while (true) {
                     clear_screen();
-                    cout << BLUE << "Введите простое выражение (только целые числа и символы через пробел): " << RESET << endl;
+                    cout << BLUE << "Р’РІРµРґРёС‚Рµ РїСЂРѕСЃС‚РѕРµ РІС‹СЂР°Р¶РµРЅРёРµ (С‚РѕР»СЊРєРѕ С†РµР»С‹Рµ С‡РёСЃР»Р° Рё СЃРёРјРІРѕР»С‹ С‡РµСЂРµР· РїСЂРѕР±РµР»): " << RESET << endl;
                     getline(cin, input_str);
 
                     if (input_str.empty()) {
@@ -767,9 +767,9 @@ void exp_input_menu() {
                             if (is_operand(token) && isalpha(token[0])) {
                                 if (variables.find(token) == variables.end()) {
                                     int val;
-                                    cout << RED << "Введите значение " << token << ": " << RESET;
+                                    cout << RED << "Р’РІРµРґРёС‚Рµ Р·РЅР°С‡РµРЅРёРµ " << token << ": " << RESET;
                                     while (!(cin >> val)) {
-                                        cout << RED << "Ошибка! Введите целое число: " << RESET;
+                                        cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ: " << RESET;
                                         stream_clear();
                                     }
                                     variables[token] = val;
@@ -789,13 +789,13 @@ void exp_input_menu() {
                         }
 
                         input_str = result_str;
-                        cout << GREEN << "Выражение корректно: " << RESET << input_str << endl;
+                        cout << GREEN << "Р’С‹СЂР°Р¶РµРЅРёРµ РєРѕСЂСЂРµРєС‚РЅРѕ: " << RESET << input_str << endl;
                         waiting();
                         convert_polish_menu();
                         return;
                     }
                     else {
-                        cout << RED << "Ошибка в выражении! Проверьте символы и пробелы." << RESET << endl;
+                        cout << RED << "РћС€РёР±РєР° РІ РІС‹СЂР°Р¶РµРЅРёРё! РџСЂРѕРІРµСЂСЊС‚Рµ СЃРёРјРІРѕР»С‹ Рё РїСЂРѕР±РµР»С‹." << RESET << endl;
                         input_str = "";
                         waiting();
                     }
@@ -803,7 +803,7 @@ void exp_input_menu() {
                 break;
             case 2:
                 clear_screen();
-                cout << BLUE << "Введите прямую польскую нотацию (только целые числа и символы через пробел): " << RESET << endl;
+                cout << BLUE << "Р’РІРµРґРёС‚Рµ РїСЂСЏРјСѓСЋ РїРѕР»СЊСЃРєСѓСЋ РЅРѕС‚Р°С†РёСЋ (С‚РѕР»СЊРєРѕ С†РµР»С‹Рµ С‡РёСЃР»Р° Рё СЃРёРјРІРѕР»С‹ С‡РµСЂРµР· РїСЂРѕР±РµР»): " << RESET << endl;
                 getline(cin, polish_str);
 
                 if (is_valid_pnp(polish_str)) {
@@ -814,9 +814,9 @@ void exp_input_menu() {
                         if (is_operand(token) && isalpha(token[0])) {
                             if (variables.find(token) == variables.end()) {
                                 int val;
-                                cout << "Введите значение " << token << ": ";
+                                cout << "Р’РІРµРґРёС‚Рµ Р·РЅР°С‡РµРЅРёРµ " << token << ": ";
                                 while (!(cin >> val)) {
-                                    cout << RED << "Ошибка! Введите целое число: " << RESET;
+                                    cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ: " << RESET;
                                     stream_clear();
                                 }
                                 variables[token] = val;
@@ -835,7 +835,7 @@ void exp_input_menu() {
                         }
                     }
                     polish_str = result_str;
-                    cout << GREEN << "ППН корректна: " << RESET << polish_str << endl;
+                    cout << GREEN << "РџРџРќ РєРѕСЂСЂРµРєС‚РЅР°: " << RESET << polish_str << endl;
                     waiting();
 
                     calculate_pnp();
@@ -843,14 +843,14 @@ void exp_input_menu() {
                     return;
                 }
                 else {
-                    cout << RED << "Ошибка! Некорректная структура ППН." << RESET << endl;
+                    cout << RED << "РћС€РёР±РєР°! РќРµРєРѕСЂСЂРµРєС‚РЅР°СЏ СЃС‚СЂСѓРєС‚СѓСЂР° РџРџРќ." << RESET << endl;
                     polish_str = "";
                     waiting();
                 }
                 break;
             case 3:
                 clear_screen();
-                cout << BLUE << "Введите обратную польскую нотацию (только целые числа и символы через пробел): " << RESET << endl;
+                cout << BLUE << "Р’РІРµРґРёС‚Рµ РѕР±СЂР°С‚РЅСѓСЋ РїРѕР»СЊСЃРєСѓСЋ РЅРѕС‚Р°С†РёСЋ (С‚РѕР»СЊРєРѕ С†РµР»С‹Рµ С‡РёСЃР»Р° Рё СЃРёРјРІРѕР»С‹ С‡РµСЂРµР· РїСЂРѕР±РµР»): " << RESET << endl;
                 getline(cin, polish_str);
 
                 if (is_valid_rpn(polish_str)) {
@@ -861,9 +861,9 @@ void exp_input_menu() {
                         if (is_operand(token) && isalpha(token[0])) {
                             if (variables.find(token) == variables.end()) {
                                 int val;
-                                cout << "Введите значение " << token << ": ";
+                                cout << "Р’РІРµРґРёС‚Рµ Р·РЅР°С‡РµРЅРёРµ " << token << ": ";
                                 while (!(cin >> val)) {
-                                    cout << RED << "Ошибка! Введите целое число: " << RESET;
+                                    cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ: " << RESET;
                                     stream_clear();
                                 }
                                 variables[token] = val;
@@ -882,7 +882,7 @@ void exp_input_menu() {
                         }
                     }
                     polish_str = result_str;
-                    cout << GREEN << "ОПН корректна: " << RESET << polish_str << endl;
+                    cout << GREEN << "РћРџРќ РєРѕСЂСЂРµРєС‚РЅР°: " << RESET << polish_str << endl;
                     waiting();
 
                     calculate_rpn();
@@ -890,20 +890,20 @@ void exp_input_menu() {
                     return;
                 }
                 else {
-                    cout << RED << "Ошибка! Некорректная структура ОПН." << RESET << endl;
+                    cout << RED << "РћС€РёР±РєР°! РќРµРєРѕСЂСЂРµРєС‚РЅР°СЏ СЃС‚СЂСѓРєС‚СѓСЂР° РћРџРќ." << RESET << endl;
                     polish_str = "";
                     waiting();
                 }
                 break;
             default:
                 clear_screen();
-                cout << RED << "Ошибка! Введите номер команды от 1 до 3!\n" << RESET << endl;
+                cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹ РѕС‚ 1 РґРѕ 3!\n" << RESET << endl;
                 waiting();
                 break;
             }
         }
         else {
-            cout << RED << "Ошибка! Введите номер команды от 1 до 3!\n" << RESET << endl;
+            cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹ РѕС‚ 1 РґРѕ 3!\n" << RESET << endl;
             error_detention();
         }
     }
@@ -911,32 +911,32 @@ void exp_input_menu() {
 
 void output_data() {
     if (output_simple || output_pnp || output_rpn) {
-        cout << GREEN << "Текущие данные:" << RESET << endl;
+        cout << GREEN << "РўРµРєСѓС‰РёРµ РґР°РЅРЅС‹Рµ:" << RESET << endl;
         if (output_simple) {
-            cout << BLUE << "Исходное выражение: " << RED << input_str << RESET << endl;
+            cout << BLUE << "РСЃС…РѕРґРЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ: " << RED << input_str << RESET << endl;
         }
         if (output_pnp) {
-            cout << BLUE << "Прямая польская нотация: " << RED << polish_str << RESET << endl;
+            cout << BLUE << "РџСЂСЏРјР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ: " << RED << polish_str << RESET << endl;
         }
         if (output_rpn) {
-            cout << BLUE << "Обратная польская нотация: " << RED << polish_str << RESET << endl;
+            cout << BLUE << "РћР±СЂР°С‚РЅР°СЏ РїРѕР»СЊСЃРєР°СЏ РЅРѕС‚Р°С†РёСЏ: " << RED << polish_str << RESET << endl;
         }
-        cout << BLUE << "Результат выражения: " << RED << final_result << RESET << endl;
+        cout << BLUE << "Р РµР·СѓР»СЊС‚Р°С‚ РІС‹СЂР°Р¶РµРЅРёСЏ: " << RED << final_result << RESET << endl;
     }
     else {
-        cout << GREEN << "Пока что нет данных!" << RESET << endl;
+        cout << GREEN << "РџРѕРєР° С‡С‚Рѕ РЅРµС‚ РґР°РЅРЅС‹С…!" << RESET << endl;
     }
 }
 
 void command_choice() {
-    cout << BLUE << "Введите номер команды: " << RESET;
+    cout << BLUE << "Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹: " << RESET;
     int user_choice;
     if (cin >> user_choice) {
         stream_clear();
         menu_commands(user_choice);
     }
     else {
-        cout << RED << "Ошибка! Введите номер команды от 0 до 2!\n" << RESET << endl;
+        cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹ РѕС‚ 0 РґРѕ 2!\n" << RESET << endl;
         error_detention();
     }
 }
@@ -946,7 +946,7 @@ void menu_commands(int choice) {
     case 0:
         clear_screen();
         delete_all_data();
-        cout << GREEN << "Память очищена, программа завершена!" << RESET << endl;
+        cout << GREEN << "РџР°РјСЏС‚СЊ РѕС‡РёС‰РµРЅР°, РїСЂРѕРіСЂР°РјРјР° Р·Р°РІРµСЂС€РµРЅР°!" << RESET << endl;
         exit(0);
     case 1:
         clear_screen();
@@ -959,7 +959,7 @@ void menu_commands(int choice) {
         waiting();
         break;
     default:
-        cout << RED << "Ошибка! Введите номер команды от 0 до 2!\n" << RESET << endl;
+        cout << RED << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ РєРѕРјР°РЅРґС‹ РѕС‚ 0 РґРѕ 2!\n" << RESET << endl;
         waiting();
         break;
     }
@@ -967,19 +967,19 @@ void menu_commands(int choice) {
 
 void lab_page() {
     cout << "|=========================================|" << endl;
-    cout << "|          " << BLUE << "Лабораторная работа 3" << RESET << "          |" << endl;
+    cout << "|          " << BLUE << "Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° 3" << RESET << "          |" << endl;
     cout << "|=========================================|" << endl;
-    cout << "| " << GREEN << "1) Ввести выражение" << RESET << "                     |" << endl;
-    cout << "| " << GREEN << "2) Вывод текущих данных" << RESET << "                 |" << endl;
+    cout << "| " << GREEN << "1) Р’РІРµСЃС‚Рё РІС‹СЂР°Р¶РµРЅРёРµ" << RESET << "                     |" << endl;
+    cout << "| " << GREEN << "2) Р’С‹РІРѕРґ С‚РµРєСѓС‰РёС… РґР°РЅРЅС‹С…" << RESET << "                 |" << endl;
     cout << "|                                         |" << endl;
-    cout << "| " << RED << "0) Выход и очистка памяти" << RESET << "               |" << endl;
+    cout << "| " << RED << "0) Р’С‹С…РѕРґ Рё РѕС‡РёСЃС‚РєР° РїР°РјСЏС‚Рё" << RESET << "               |" << endl;
     cout << "|=========================================|" << endl;
-    cout << "|          " << BLUE << "Лабораторная работа 3" << RESET << "          |" << endl;
+    cout << "|          " << BLUE << "Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р° 3" << RESET << "          |" << endl;
     cout << "|=========================================|" << endl;
     cout << endl;
 }
 
-// Главная функция
+// Р“Р»Р°РІРЅР°СЏ С„СѓРЅРєС†РёСЏ
 int main() {
     setlocale(0, "");
     while (true) {
